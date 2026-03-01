@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Premium Sneakers</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <div id="navigation"></div>
+    
+    <!-- Products Section -->
+    <section class="pt-24 pb-16 min-h-screen">
+        <div class="max-w-[1440px] mx-auto px-8">
+            <!-- Header with Breadcrumb -->
+            <nav class="mb-6 text-sm">
+                <ol class="flex items-center gap-2 text-[rgba(255,255,255,0.65)]">
+                    <li><a href="../index.html" class="hover:text-white transition">Home</a></li>
+                    <li>/</li>
+                    <li id="breadcrumb-category" class="text-white capitalize">Products</li>
+                </ol>
+            </nav>
+            
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Filter Sidebar -->
+                <aside class="lg:w-64 flex-shrink-0">
+                    <div class="product-card p-6 sticky top-24">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-white font-barlow font-semibold text-lg tracking-wider">FILTERS</h2>
+                            <span id="filter-count" class="text-[rgba(255,255,255,0.5)] text-xs"></span>
+                        </div>
+                        <div id="filter-sidebar">
+                            <!-- Filters will be loaded dynamically -->
+                        </div>
+                    </div>
+                </aside>
+                
+                <!-- Main Content -->
+                <div class="flex-1">
+                    <!-- Header -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
+                        <div>
+                            <h1 id="page-title" class="text-white text-4xl font-barlow font-semibold mb-2">ALL PRODUCTS</h1>
+                            <p id="product-count" class="text-[rgba(255,255,255,0.65)] text-sm"></p>
+                        </div>
+                        
+                        <!-- Sort & View Options -->
+                        <div class="flex items-center gap-4">
+                            <select id="sort-select" class="bg-[#1a1a1a] border border-[rgba(255,255,255,0.1)] text-white px-4 py-2 rounded-lg text-sm focus:outline-none focus:border-[rgba(255,255,255,0.3)] transition">
+                                <option value="default">Sort by: Featured</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="name">Name A-Z</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="newest">Newest First</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Products Grid -->
+                    <div id="products-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Products will be loaded dynamically -->
+                    </div>
+                    
+                    <!-- Loading State -->
+                    <div id="products-loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Loading skeletons will be shown here -->
+                    </div>
+                    
+                    <!-- No Results -->
+                    <div id="no-results" class="hidden text-center py-16">
+                        <p class="text-[rgba(255,255,255,0.65)] text-lg mb-4">No products found matching your filters.</p>
+                        <button id="clear-filters-btn" class="btn-secondary">Clear All Filters</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <div id="footer"></div>
+    
+    <!-- JavaScript Files -->
+    <script src="../js/placeholders.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/search.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/filters.js"></script>
+    <script src="../js/products.js"></script>
+</body>
+</html>

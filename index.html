@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Sneakers - Luxury Footwear</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar (Loaded via components.js) -->
+    <div id="navigation"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero-bg relative pt-16 min-h-[600px] flex items-center overflow-hidden">
+        <div class="max-w-[1440px] mx-auto px-8 w-full relative z-10">
+            <div class="hero-container flex items-center justify-between relative">
+                <!-- Left: Typography -->
+                <div class="flex-shrink-0 w-1/3">
+                    <h1 class="hero-headline text-white leading-none">
+                        <span class="inline-block animate-slide-up" style="animation-delay: 0s;">JUST</span><br>
+                        <span class="inline-block animate-slide-up" style="animation-delay: 0.2s;">DO</span><br>
+                        <span class="inline-block animate-slide-up" style="animation-delay: 0.4s;">IT.</span>
+                    </h1>
+                </div>
+                
+                <!-- Center: Shoe Image Carousel -->
+                <div class="shoe-container flex-1 flex justify-center relative" style="margin-left: 25px;" id="shoe-container">
+                    <div class="relative z-20 hero-carousel-wrapper" style="transform: translateX(25px);">
+                        <!-- Carousel container will be populated by hero-carousel.js -->
+                        <div class="hero-carousel-container"></div>
+                    </div>
+                </div>
+                
+                <!-- Right: Product Info -->
+                <div class="flex-shrink-0 w-1/4 flex flex-col items-end hero-product-info">
+                    <div class="text-right">
+                        <h2 class="text-white text-2xl font-barlow font-semibold mb-2 tracking-wider">NIKE AIR FORCE 01.</h2>
+                        <p class="text-white text-3xl font-barlow font-semibold">$160</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Carousel Indicators -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex items-center gap-3 carousel-indicators">
+                <!-- Indicators will be populated by hero-carousel.js -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Product Categories Section -->
+    <section class="py-16 border-t border-[rgba(255,255,255,0.06)]">
+        <div class="max-w-[1440px] mx-auto px-8">
+            <h2 class="text-white text-3xl font-barlow font-semibold mb-8 text-center tracking-wider">SHOP BY CATEGORY</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <a href="./pages/products.html?category=sneakers" class="category-card group">
+                    <div class="category-icon">👟</div>
+                    <span>SNEAKERS</span>
+                </a>
+                <a href="./pages/products.html?category=womens" class="category-card group">
+                    <div class="category-icon">👩</div>
+                    <span>WOMEN'S</span>
+                </a>
+                <a href="./pages/products.html?category=kids" class="category-card group">
+                    <div class="category-icon">👶</div>
+                    <span>KID'S</span>
+                </a>
+                <a href="./pages/products.html?category=apparel" class="category-card group">
+                    <div class="category-icon">👕</div>
+                    <span>APPAREL</span>
+                </a>
+                <a href="./pages/products.html?category=accessories" class="category-card group">
+                    <div class="category-icon">🎒</div>
+                    <span>ACCESSORIES</span>
+                </a>
+                <a href="./pages/products.html?category=equipment" class="category-card group">
+                    <div class="category-icon">⚽</div>
+                    <span>EQUIPMENT</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Featured Products Section -->
+    <section class="product-cards-section py-16 relative">
+        <div class="max-w-[1440px] mx-auto px-8">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-white text-3xl font-barlow font-semibold tracking-wider">FEATURED PRODUCTS</h2>
+                <a href="./pages/products.html" class="text-[rgba(255,255,255,0.65)] text-sm hover:text-white transition tracking-wider">VIEW ALL →</a>
+            </div>
+            <div id="products-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Products will be loaded dynamically via main.js -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Brand Story Section -->
+    <section class="py-16 border-t border-[rgba(255,255,255,0.06)]">
+        <div class="max-w-[1440px] mx-auto px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-white text-4xl font-bebas tracking-wider mb-6">PREMIUM ATHLETIC WEAR</h2>
+                    <p class="text-[rgba(255,255,255,0.75)] text-lg leading-relaxed mb-6">
+                        Discover the latest Nike collection. From iconic sneakers to performance apparel, 
+                        find everything you need to push your limits. Shop authentic Nike products with 
+                        free shipping on orders over $100.
+                    </p>
+                    <ul class="text-[rgba(255,255,255,0.65)] space-y-2 mb-8">
+                        <li class="flex items-center gap-2">✓ Free shipping on orders $100+</li>
+                        <li class="flex items-center gap-2">✓ 30-day return policy</li>
+                        <li class="flex items-center gap-2">✓ Authentic products guaranteed</li>
+                    </ul>
+                    <a href="./pages/products.html" class="btn-primary inline-block">SHOP NOW</a>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="aspect-square rounded-xl overflow-hidden bg-[#1a1a1a] border border-[rgba(255,255,255,0.1)]">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=600&fit=crop&q=95" alt="Nike Sneakers" class="w-full h-full object-cover">
+                    </div>
+                    <div class="aspect-square rounded-xl overflow-hidden bg-[#1a1a1a] border border-[rgba(255,255,255,0.1)] mt-8">
+                        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&h=600&fit=crop&q=95" alt="Nike Apparel" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Newsletter Section -->
+    <section class="py-16 border-t border-[rgba(255,255,255,0.06)]">
+        <div class="max-w-[1440px] mx-auto px-8 text-center">
+            <h2 class="text-white text-3xl font-barlow font-semibold mb-4">STAY IN THE LOOP</h2>
+            <p class="text-[rgba(255,255,255,0.65)] mb-6">Get exclusive updates on new arrivals and special offers.</p>
+            <form class="flex flex-col sm:flex-row gap-6 max-w-md mx-auto justify-center">
+                <input type="email" placeholder="Enter your email" class="flex-1 bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] text-white px-6 py-3 rounded-lg focus:outline-none focus:border-[rgba(255,255,255,0.3)]">
+                <button type="submit" class="btn-primary">SUBSCRIBE</button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Footer (Loaded via components.js) -->
+    <div id="footer"></div>
+    
+    <!-- JavaScript Files -->
+    <script src="./js/placeholders.js"></script>
+    <script src="./js/components.js"></script>
+    <script src="./js/search.js"></script>
+    <script src="./js/main.js"></script>
+    <script src="./js/hero-carousel.js"></script>
+    <script src="./js/hero-animations.js"></script>
+</body>
+</html>

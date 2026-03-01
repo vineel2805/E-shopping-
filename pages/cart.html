@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Premium Sneakers</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <div id="navigation"></div>
+    
+    <!-- Cart Section -->
+    <section class="pt-24 pb-16 min-h-screen">
+        <div class="max-w-[1440px] mx-auto px-8">
+            <h1 class="text-white text-4xl font-barlow font-semibold mb-8">SHOPPING CART</h1>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Cart Items -->
+                <div class="lg:col-span-2">
+                    <div id="cart-items" class="space-y-4">
+                        <!-- Cart items will be loaded dynamically -->
+                    </div>
+                </div>
+                
+                <!-- Order Summary -->
+                <div class="lg:col-span-1">
+                    <div class="product-card p-6 sticky top-24">
+                        <h2 class="text-white font-barlow font-semibold text-lg mb-6 tracking-wider">ORDER SUMMARY</h2>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div class="flex justify-between text-[rgba(255,255,255,0.65)]">
+                                <span>Subtotal</span>
+                                <span id="cart-subtotal" class="text-white font-semibold">$0</span>
+                            </div>
+                            <div class="flex justify-between text-[rgba(255,255,255,0.65)]">
+                                <span>Shipping</span>
+                                <span id="shipping-cost" class="text-white">Free</span>
+                            </div>
+                            <div class="flex justify-between text-[rgba(255,255,255,0.65)] text-sm">
+                                <span>Tax (estimated)</span>
+                                <span id="tax-cost" class="text-white">$0</span>
+                            </div>
+                            <div class="border-t border-[rgba(255,255,255,0.06)] pt-4 flex justify-between text-white font-bold text-xl">
+                                <span>Total</span>
+                                <span id="cart-total">$0</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Promo Code -->
+                        <div class="mb-6">
+                            <div class="flex gap-2">
+                                <input type="text" id="promo-code" placeholder="Promo code" class="flex-1 bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] text-white px-4 py-2 rounded-lg text-sm focus:outline-none focus:border-[rgba(255,255,255,0.3)]">
+                                <button id="apply-promo" class="btn-secondary px-4 py-2 text-xs">APPLY</button>
+                            </div>
+                        </div>
+                        
+                        <button id="checkout-btn" class="btn-primary w-full mb-4" disabled>
+                            PROCEED TO CHECKOUT
+                        </button>
+                        
+                        <div class="text-center space-y-2">
+                            <a href="./products.html" class="block text-[rgba(255,255,255,0.65)] text-sm hover:text-white transition" id="continue-shopping-link">
+                                Continue Shopping
+                            </a>
+                            <p class="text-[rgba(255,255,255,0.5)] text-xs">
+                                Secure checkout • Free returns
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <div id="footer"></div>
+    
+    <!-- JavaScript Files -->
+    <script src="../js/placeholders.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+</body>
+</html>
