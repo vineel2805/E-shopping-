@@ -12,6 +12,27 @@
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nav-base': '#111111',
+                        'hero-start': '#1c1c1f',
+                        'hero-mid': '#141414',
+                        'hero-end': '#0f0f11',
+                        'cards-base': '#1a1a1a',
+                        'text-primary': '#f0f0f0',
+                        'text-secondary': 'rgba(255,255,255,0.75)',
+                    },
+                    fontFamily: {
+                        'bebas': ['Bebas Neue', 'sans-serif'],
+                        'barlow': ['Barlow', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
     
     <!-- Custom Styles -->
     <link rel="stylesheet" href="../css/styles.css">

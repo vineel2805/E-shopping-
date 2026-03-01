@@ -27,7 +27,7 @@
         "sizes": ["7", "8", "9", "10", "11", "12"],
         "colors": ["Black", "Gold"],
         "inStock": true,
-        "featured": true
+        "featured": false
     },
     {
         "id": 3,
@@ -312,7 +312,7 @@
         "sizes": ["S", "M", "L", "XL", "XXL"],
         "colors": ["Black", "Gray", "Navy", "White"],
         "inStock": true,
-        "featured": false
+        "featured": true
     },
     {
         "id": 22,
@@ -387,7 +387,7 @@
         "sizes": ["One Size"],
         "colors": ["Black", "Navy", "Gray", "Red"],
         "inStock": true,
-        "featured": false
+        "featured": true
     },
     {
         "id": 27,
@@ -462,7 +462,7 @@
         "sizes": ["Size 7"],
         "colors": ["Orange", "Black"],
         "inStock": true,
-        "featured": false
+        "featured": true
     },
     {
         "id": 32,

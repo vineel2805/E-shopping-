@@ -12,6 +12,31 @@
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nav-base': '#111111',
+                        'hero-start': '#1c1c1f',
+                        'hero-mid': '#141414',
+                        'hero-end': '#0f0f11',
+                        'cards-base': '#1a1a1a',
+                        'card-warm': '#2a1f1a',
+                        'card-neutral': '#161616',
+                        'card-blue': '#16202a',
+                        'text-primary': '#f0f0f0',
+                        'text-secondary': 'rgba(255,255,255,0.75)',
+                        'divider': 'rgba(255,255,255,0.06)',
+                    },
+                    fontFamily: {
+                        'bebas': ['Bebas Neue', 'sans-serif'],
+                        'barlow': ['Barlow', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
     
     <!-- Custom Styles -->
     <link rel="stylesheet" href="./css/styles.css">
@@ -58,33 +83,51 @@
     </section>
     
     <!-- Product Categories Section -->
-    <section class="py-16 border-t border-[rgba(255,255,255,0.06)]">
+    <section class="py-20 border-t border-[rgba(255,255,255,0.06)]">
         <div class="max-w-[1440px] mx-auto px-8">
-            <h2 class="text-white text-3xl font-barlow font-semibold mb-8 text-center tracking-wider">SHOP BY CATEGORY</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                <a href="./pages/products.html?category=sneakers" class="category-card group">
-                    <div class="category-icon">👟</div>
-                    <span>SNEAKERS</span>
+            <h2 class="text-white text-3xl font-barlow font-semibold mb-12 text-center tracking-wider">SHOP BY CATEGORY</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
+                <a href="./pages/products.html?category=sneakers" class="category-card-new group">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop&q=90" alt="Sneakers" class="category-image">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <span class="category-label">SNEAKERS</span>
                 </a>
-                <a href="./pages/products.html?category=womens" class="category-card group">
-                    <div class="category-icon">👩</div>
-                    <span>WOMEN'S</span>
+                <a href="./pages/products.html?category=womens" class="category-card-new group">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&h=300&fit=crop&q=90" alt="Women's" class="category-image">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <span class="category-label">WOMEN'S</span>
                 </a>
-                <a href="./pages/products.html?category=kids" class="category-card group">
-                    <div class="category-icon">👶</div>
-                    <span>KID'S</span>
+                <a href="./pages/products.html?category=kids" class="category-card-new group">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?w=400&h=300&fit=crop&q=90" alt="Kid's" class="category-image">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <span class="category-label">KID'S</span>
                 </a>
-                <a href="./pages/products.html?category=apparel" class="category-card group">
-                    <div class="category-icon">👕</div>
-                    <span>APPAREL</span>
+                <a href="./pages/products.html?category=apparel" class="category-card-new group">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=300&fit=crop&q=90" alt="Apparel" class="category-image">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <span class="category-label">APPAREL</span>
                 </a>
-                <a href="./pages/products.html?category=accessories" class="category-card group">
-                    <div class="category-icon">🎒</div>
-                    <span>ACCESSORIES</span>
+                <a href="./pages/products.html?category=accessories" class="category-card-new group">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop&q=90" alt="Accessories" class="category-image">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <span class="category-label">ACCESSORIES</span>
                 </a>
-                <a href="./pages/products.html?category=equipment" class="category-card group">
-                    <div class="category-icon">⚽</div>
-                    <span>EQUIPMENT</span>
+                <a href="./pages/products.html?category=equipment" class="category-card-new group">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop&q=90" alt="Equipment" class="category-image">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <span class="category-label">EQUIPMENT</span>
                 </a>
             </div>
         </div>
@@ -134,14 +177,28 @@
     </section>
     
     <!-- Newsletter Section -->
-    <section class="py-16 border-t border-[rgba(255,255,255,0.06)]">
+    <section class="py-16 border-t border-[rgba(255,255,255,0.06)]" aria-labelledby="newsletter-heading">
         <div class="max-w-[1440px] mx-auto px-8 text-center">
-            <h2 class="text-white text-3xl font-barlow font-semibold mb-4">STAY IN THE LOOP</h2>
-            <p class="text-[rgba(255,255,255,0.65)] mb-6">Get exclusive updates on new arrivals and special offers.</p>
-            <form class="flex flex-col sm:flex-row gap-6 max-w-md mx-auto justify-center">
-                <input type="email" placeholder="Enter your email" class="flex-1 bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] text-white px-6 py-3 rounded-lg focus:outline-none focus:border-[rgba(255,255,255,0.3)]">
-                <button type="submit" class="btn-primary">SUBSCRIBE</button>
+            <h2 id="newsletter-heading" class="text-white text-3xl font-barlow font-semibold mb-4">STAY IN THE LOOP</h2>
+            <p class="text-[rgba(255,255,255,0.75)] mb-6">Get exclusive updates on new arrivals and special offers.</p>
+            <form id="newsletter-form" class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto justify-center" novalidate>
+                <div class="flex-1 relative">
+                    <label for="newsletter-email" class="sr-only">Email address</label>
+                    <input 
+                        type="email" 
+                        id="newsletter-email"
+                        name="email"
+                        placeholder="Enter your email" 
+                        class="w-full form-input px-6 py-3 rounded-lg"
+                        required
+                        aria-describedby="email-error"
+                        autocomplete="email"
+                    >
+                    <p id="email-error" class="form-error-text hidden text-left" role="alert"></p>
+                </div>
+                <button type="submit" class="btn-primary whitespace-nowrap">SUBSCRIBE</button>
             </form>
+            <p class="text-[rgba(255,255,255,0.5)] text-xs mt-4">By subscribing, you agree to our Privacy Policy. Unsubscribe anytime.</p>
         </div>
     </section>
     
@@ -155,5 +212,60 @@
     <script src="./js/main.js"></script>
     <script src="./js/hero-carousel.js"></script>
     <script src="./js/hero-animations.js"></script>
+    
+    <!-- Newsletter Form Validation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('newsletter-form');
+            const emailInput = document.getElementById('newsletter-email');
+            const errorEl = document.getElementById('email-error');
+            
+            if (form && emailInput) {
+                // Clear error on input
+                emailInput.addEventListener('input', () => {
+                    emailInput.classList.remove('error');
+                    errorEl.classList.add('hidden');
+                });
+                
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const email = emailInput.value.trim();
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    
+                    if (!email) {
+                        emailInput.classList.add('error');
+                        errorEl.textContent = 'Please enter your email address';
+                        errorEl.classList.remove('hidden');
+                        emailInput.focus();
+                        return;
+                    }
+                    
+                    if (!emailRegex.test(email)) {
+                        emailInput.classList.add('error');
+                        errorEl.textContent = 'Please enter a valid email address';
+                        errorEl.classList.remove('hidden');
+                        emailInput.focus();
+                        return;
+                    }
+                    
+                    // Success - show toast and reset form
+                    emailInput.classList.remove('error');
+                    emailInput.classList.add('success');
+                    errorEl.classList.add('hidden');
+                    
+                    if (window.showToast) {
+                        window.showToast('Thanks for subscribing! Check your inbox for a welcome email.', 'success', 4000);
+                    }
+                    
+                    // Reset form after delay
+                    setTimeout(() => {
+                        form.reset();
+                        emailInput.classList.remove('success');
+                    }, 2000);
+                });
+            }
+        });
+    </script>
 </body>
 </html>

@@ -12,6 +12,27 @@
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nav-base': '#111111',
+                        'hero-start': '#1c1c1f',
+                        'hero-mid': '#141414',
+                        'hero-end': '#0f0f11',
+                        'cards-base': '#1a1a1a',
+                        'text-primary': '#f0f0f0',
+                        'text-secondary': 'rgba(255,255,255,0.75)',
+                    },
+                    fontFamily: {
+                        'bebas': ['Bebas Neue', 'sans-serif'],
+                        'barlow': ['Barlow', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
     
     <!-- Custom Styles -->
     <link rel="stylesheet" href="../css/styles.css">
@@ -33,12 +54,31 @@
             </nav>
             
             <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Mobile Filter Toggle -->
+                <button id="mobile-filter-toggle" class="lg:hidden flex items-center gap-2 bg-[#1a1a1a] border border-[rgba(255,255,255,0.1)] px-4 py-3 rounded-lg text-white mb-4">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                    </svg>
+                    <span>Filters</span>
+                    <span id="mobile-filter-count" class="bg-white text-black text-xs font-bold rounded-full w-5 h-5 items-center justify-center hidden">0</span>
+                </button>
+                
+                <!-- Filter Sidebar Overlay (Mobile) -->
+                <div id="filter-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden"></div>
+                
                 <!-- Filter Sidebar -->
-                <aside class="lg:w-64 flex-shrink-0">
-                    <div class="product-card p-6 sticky top-24">
+                <aside id="filter-aside" class="lg:w-64 flex-shrink-0 fixed lg:relative top-0 left-0 h-full lg:h-auto w-80 lg:w-64 z-50 lg:z-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+                    <div class="product-card p-6 sticky top-24 h-full lg:h-auto overflow-y-auto bg-[#111] lg:bg-transparent">
                         <div class="flex items-center justify-between mb-6">
                             <h2 class="text-white font-barlow font-semibold text-lg tracking-wider">FILTERS</h2>
-                            <span id="filter-count" class="text-[rgba(255,255,255,0.5)] text-xs"></span>
+                            <div class="flex items-center gap-4">
+                                <span id="filter-count" class="text-[rgba(255,255,255,0.5)] text-xs"></span>
+                                <button id="close-filters" class="lg:hidden text-white hover:text-gray-300">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
                         <div id="filter-sidebar">
                             <!-- Filters will be loaded dynamically -->

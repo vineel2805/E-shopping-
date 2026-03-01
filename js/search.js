@@ -69,29 +69,34 @@ class SearchManager {
         const searchInput = document.getElementById('search-input');
         if (!searchInput || this.searchResults.length === 0) return;
 
+        // Use global path utility
+        const paths = window.getPaths ? window.getPaths() : { product: './pages/product.html', products: './pages/products.html' };
+
         let suggestionsContainer = document.getElementById('search-suggestions');
         if (!suggestionsContainer) {
             suggestionsContainer = document.createElement('div');
             suggestionsContainer.id = 'search-suggestions';
             suggestionsContainer.className = 'search-suggestions';
+            suggestionsContainer.setAttribute('role', 'listbox');
+            suggestionsContainer.setAttribute('aria-label', 'Search suggestions');
             searchInput.parentElement.appendChild(suggestionsContainer);
         }
 
         suggestionsContainer.innerHTML = `
             <div class="search-suggestions-header">
-                <span class="text-[rgba(255,255,255,0.65)] text-xs">Search Results</span>
+                <span class="text-[rgba(255,255,255,0.75)] text-xs">${this.searchResults.length} result${this.searchResults.length !== 1 ? 's' : ''} found</span>
             </div>
             ${this.searchResults.map(product => `
-                <a href="./pages/product.html?id=${product.id}" class="search-suggestion-item">
-                    <img src="${product.image}" alt="${product.name}" class="w-12 h-12 object-cover rounded">
+                <a href="${paths.product}?id=${product.id}" class="search-suggestion-item" role="option">
+                    <img src="${product.image}" alt="" class="w-12 h-12 object-cover rounded" aria-hidden="true">
                     <div class="flex-1">
                         <h4 class="text-white text-sm font-semibold">${product.name}</h4>
-                        <p class="text-[rgba(255,255,255,0.65)] text-xs">$${product.price}</p>
+                        <p class="text-[rgba(255,255,255,0.75)] text-xs">$${product.price}</p>
                     </div>
                 </a>
             `).join('')}
             <div class="search-suggestions-footer">
-                <a href="./pages/products.html?search=${encodeURIComponent(searchInput.value)}" class="text-white text-sm font-semibold hover:underline">
+                <a href="${paths.products}?search=${encodeURIComponent(searchInput.value)}" class="text-white text-sm font-semibold hover:underline">
                     View All Results →
                 </a>
             </div>

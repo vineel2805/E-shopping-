@@ -67,7 +67,50 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+    
+    // Mobile filter toggle functionality
+    initMobileFilters();
 });
+
+function initMobileFilters() {
+    const filterToggle = document.getElementById('mobile-filter-toggle');
+    const filterAside = document.getElementById('filter-aside');
+    const filterOverlay = document.getElementById('filter-overlay');
+    const closeFilters = document.getElementById('close-filters');
+    
+    if (!filterToggle || !filterAside) return;
+    
+    const openFilters = () => {
+        filterAside.classList.add('translate-x-0');
+        filterAside.classList.remove('-translate-x-full');
+        if (filterOverlay) filterOverlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    };
+    
+    const closeFiltersPanel = () => {
+        filterAside.classList.remove('translate-x-0');
+        filterAside.classList.add('-translate-x-full');
+        if (filterOverlay) filterOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+    };
+    
+    filterToggle.addEventListener('click', openFilters);
+    
+    if (closeFilters) {
+        closeFilters.addEventListener('click', closeFiltersPanel);
+    }
+    
+    if (filterOverlay) {
+        filterOverlay.addEventListener('click', closeFiltersPanel);
+    }
+    
+    // Close on escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !filterAside.classList.contains('-translate-x-full')) {
+            closeFiltersPanel();
+        }
+    });
+}
 
 async function loadProducts(category, search) {
     // Show loading state

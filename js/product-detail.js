@@ -125,6 +125,13 @@ function renderProductDetail(product) {
         });
         
         increaseBtn.addEventListener('click', () => {
+            // Max quantity limit
+            if (currentQuantity >= 10) {
+                if (window.showToast) {
+                    window.showToast('Maximum quantity is 10', 'error');
+                }
+                return;
+            }
             currentQuantity++;
             quantityDisplay.textContent = currentQuantity;
         });
@@ -134,14 +141,14 @@ function renderProductDetail(product) {
     const addToCartBtn = document.getElementById('add-to-cart-detail');
     if (addToCartBtn) {
         addToCartBtn.addEventListener('click', () => {
-            const selectedSize = document.querySelector('.size-option.selected')?.textContent;
-            const selectedColor = document.querySelector('.color-option.selected')?.textContent;
+            const selectedSize = document.querySelector('.size-option.selected')?.dataset.size;
+            const selectedColor = document.querySelector('.color-option.selected')?.dataset.color;
             
-            if (!selectedSize && product.sizes && product.sizes.length > 0) {
+            if (!selectedSize && product.sizes && product.sizes.length > 0 && product.sizes[0] !== 'One Size') {
                 const sizeError = document.getElementById('size-error');
                 if (sizeError) {
                     sizeError.classList.remove('hidden');
-                    setTimeout(() => sizeError.classList.add('hidden'), 3000);
+                    sizeError.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
                 return;
             }
@@ -169,27 +176,31 @@ function renderProductDetail(product) {
     const buyNowBtn = document.getElementById('buy-now-btn');
     if (buyNowBtn) {
         buyNowBtn.addEventListener('click', () => {
-            const selectedSize = document.querySelector('.size-option.selected')?.textContent;
-            const selectedColor = document.querySelector('.color-option.selected')?.textContent;
+            const selectedSize = document.querySelector('.size-option.selected')?.dataset.size;
+            const selectedColor = document.querySelector('.color-option.selected')?.dataset.color;
             
-            if (!selectedSize && product.sizes && product.sizes.length > 0) {
+            if (!selectedSize && product.sizes && product.sizes.length > 0 && product.sizes[0] !== 'One Size') {
                 const sizeError = document.getElementById('size-error');
                 if (sizeError) {
                     sizeError.classList.remove('hidden');
-                    setTimeout(() => sizeError.classList.add('hidden'), 3000);
+                    // Don't auto-hide - let user fix it
+                    sizeError.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
                 return;
             }
             
-            // Add to cart and redirect
-            cart.addItem({
-                ...product,
-                selectedSize,
-                selectedColor,
-                quantity: currentQuantity
-            });
+            // Add items to cart (properly handle quantity)
+            for (let i = 0; i < currentQuantity; i++) {
+                cart.addItem({
+                    ...product,
+                    selectedSize,
+                    selectedColor
+                });
+            }
             
-            window.location.href = './cart.html';
+            // Use path utility and redirect to cart
+            const paths = window.getPaths ? window.getPaths() : { cart: './cart.html' };
+            window.location.href = paths.cart;
         });
     }
     
@@ -287,9 +298,13 @@ function renderColors(colors) {
     }
     
     colorSelector.innerHTML = colors.map((color, index) => `
-        <button class="color-option bg-[#1a1a1a] border border-[rgba(255,255,255,0.1)] text-white px-6 py-3 rounded-lg text-sm hover:border-white hover:bg-[rgba(255,255,255,0.05)] transition ${index === 0 ? 'selected border-white bg-[rgba(255,255,255,0.1)]' : ''}" 
-                data-color="${color}">
-            ${color}
+        <button class="color-option flex items-center gap-3 bg-[#1a1a1a] border border-[rgba(255,255,255,0.1)] text-white px-4 py-2 rounded-lg text-sm hover:border-white hover:bg-[rgba(255,255,255,0.05)] transition ${index === 0 ? 'selected border-white bg-[rgba(255,255,255,0.1)]' : ''}" 
+                data-color="${color}"
+                aria-label="Select color: ${color}"
+                role="radio"
+                aria-checked="${index === 0 ? 'true' : 'false'}">
+            <span class="color-swatch flex-shrink-0" data-color="${color}"></span>
+            <span>${color}</span>
         </button>
     `).join('');
     
@@ -298,8 +313,10 @@ function renderColors(colors) {
         btn.addEventListener('click', () => {
             document.querySelectorAll('.color-option').forEach(b => {
                 b.classList.remove('selected', 'border-white', 'bg-[rgba(255,255,255,0.1)]');
+                b.setAttribute('aria-checked', 'false');
             });
             btn.classList.add('selected', 'border-white', 'bg-[rgba(255,255,255,0.1)]');
+            btn.setAttribute('aria-checked', 'true');
         });
     });
 }
